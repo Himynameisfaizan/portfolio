@@ -1,11 +1,15 @@
-import React from "react";
+import React, { useEffect, useRef } from "react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
 
 const services = [
   {
     number: "01",
     title: "Business & Corporate Websites",
     description:
-      "Clean, responsive, light-themed websites built to convert visitors into inquiries — optimized for mobile speed and search engines.",
+      "Clean, responsive websites built to convert visitors into inquiries — optimized for mobile speed and search engines.",
     deliverables: ["Custom UI Design", "Mobile-First Layout", "SEO-Friendly Structure"],
   },
   {
@@ -32,14 +36,36 @@ const services = [
 ];
 
 const Intro = () => {
+  const sectionRef = useRef(null);
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      gsap.from(".service-card", {
+        y: 30,
+        opacity: 0,
+        duration: 0.65,
+        stagger: 0.1,
+        ease: "power2.out",
+        clearProps: "transform",
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: "top 80%",
+          once: true,
+        },
+      });
+    }, sectionRef);
+    return () => ctx.revert();
+  }, []);
+
   return (
     <section
+      ref={sectionRef}
       id="services"
-      className="w-full py-20 md:py-24 px-4 sm:px-6 lg:px-8 bg-white border-y border-slate-200/80"
+      className="w-full py-20 md:py-24 px-4 sm:px-6 lg:px-8 bg-[#E3E9F2] border-y border-slate-300/70"
     >
       <div className="max-w-6xl mx-auto">
         <div className="max-w-2xl mb-12">
-          <span className="text-xs font-bold uppercase tracking-widest text-blue-600">
+          <span className="text-xs font-bold uppercase tracking-widest text-indigo-600">
             What I Deliver
           </span>
           <h2 className="mt-2 text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight">
@@ -56,12 +82,12 @@ const Intro = () => {
           {services.map((service) => (
             <div
               key={service.number}
-              className="p-6 sm:p-7 rounded-2xl bg-[#FAFAFA] border border-slate-200 hover:border-blue-300 hover:bg-white hover:shadow-md transition-all duration-300"
+              className="service-card p-6 sm:p-7 rounded-2xl bg-[#F8FAFC] border border-slate-300/80 hover:border-indigo-400 hover:-translate-y-1 hover:shadow-lg hover:shadow-indigo-900/5 transition-all duration-300"
             >
-              <span className="text-sm font-mono font-semibold text-blue-600">
+              <span className="inline-flex items-center justify-center px-2.5 py-1 rounded-lg bg-indigo-50 text-xs font-mono font-bold text-indigo-600 border border-indigo-200/70">
                 {service.number}
               </span>
-              <h3 className="mt-3 text-xl font-bold text-slate-900">
+              <h3 className="mt-3.5 text-xl font-bold text-slate-900">
                 {service.title}
               </h3>
               <p className="mt-2.5 text-sm sm:text-base text-slate-600 leading-relaxed">
@@ -71,7 +97,7 @@ const Intro = () => {
                 {service.deliverables.map((item) => (
                   <span
                     key={item}
-                    className="px-2.5 py-1 rounded-md bg-white border border-slate-200 text-xs font-medium text-slate-700"
+                    className="px-2.5 py-1 rounded-md bg-[#EDF1F7] border border-slate-300/60 text-xs font-medium text-slate-700"
                   >
                     {item}
                   </span>

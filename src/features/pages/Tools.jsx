@@ -1,4 +1,8 @@
-import React, { useState } from "react";
+import React, { useState, useEffect, useRef } from "react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
 
 const skillsData = [
   {
@@ -56,7 +60,7 @@ const SkillPill = ({ item }) => {
   const showImage = item.icon && !imgError;
 
   return (
-    <div className="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-white border border-slate-200 hover:border-blue-300 hover:shadow-sm transition-all">
+    <div className="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-[#EDF1F7] border border-slate-300/70 hover:border-indigo-400 hover:bg-white hover:-translate-y-0.5 hover:shadow-sm transition-all">
       {showImage ? (
         <img
           src={item.icon}
@@ -65,7 +69,7 @@ const SkillPill = ({ item }) => {
           className="w-5 h-5 object-contain shrink-0"
         />
       ) : (
-        <span className="w-5 h-5 rounded-md bg-blue-50 text-blue-600 text-[10px] font-bold flex items-center justify-center shrink-0">
+        <span className="w-5 h-5 rounded-md bg-indigo-100 text-indigo-700 text-[10px] font-bold flex items-center justify-center shrink-0">
           {item.name.slice(0, 2).toUpperCase()}
         </span>
       )}
@@ -75,14 +79,36 @@ const SkillPill = ({ item }) => {
 };
 
 const Tools = () => {
+  const toolsRef = useRef(null);
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      gsap.from(".skill-group", {
+        y: 26,
+        opacity: 0,
+        duration: 0.6,
+        stagger: 0.1,
+        ease: "power2.out",
+        clearProps: "transform",
+        scrollTrigger: {
+          trigger: toolsRef.current,
+          start: "top 80%",
+          once: true,
+        },
+      });
+    }, toolsRef);
+    return () => ctx.revert();
+  }, []);
+
   return (
     <section
+      ref={toolsRef}
       id="skills"
-      className="w-full py-20 md:py-24 px-4 sm:px-6 lg:px-8 bg-white border-y border-slate-200/80"
+      className="w-full py-20 md:py-24 px-4 sm:px-6 lg:px-8 bg-[#E3E9F2] border-y border-slate-300/70"
     >
       <div className="max-w-6xl mx-auto">
         <div className="mb-12">
-          <span className="text-xs font-bold uppercase tracking-widest text-blue-600">
+          <span className="text-xs font-bold uppercase tracking-widest text-indigo-600">
             Tech Stack
           </span>
           <h2 className="mt-2 text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight">
@@ -94,7 +120,7 @@ const Tools = () => {
           {skillsData.map((section) => (
             <div
               key={section.category}
-              className="p-6 sm:p-7 rounded-2xl bg-[#FAFAFA] border border-slate-200"
+              className="skill-group p-6 sm:p-7 rounded-2xl bg-[#F8FAFC] border border-slate-300/80"
             >
               <h3 className="text-lg font-bold text-slate-900">
                 {section.category}

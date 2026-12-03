@@ -12,7 +12,7 @@
     padding: 0;
     width: 100%;
     min-height: 100%;
-    background-color: #fafafa;
+    background-color: #edf1f7;
     color: #0f172a;
     font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
     -webkit-font-smoothing: antialiased;
@@ -28,4 +28,40 @@
   .font-display {
     font-family: "Space Grotesk", "Plus Jakarta Sans", sans-serif;
   }
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px) translateX(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-16px) translateX(10px) scale(1.04);
+  }
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 9s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: floatSlow 11s ease-in-out 2s infinite reverse;
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 26s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
 }

@@ -1,4 +1,8 @@
-import React from "react";
+import React, { useEffect, useRef } from "react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
 
 const processSteps = [
   {
@@ -24,13 +28,37 @@ const processSteps = [
 ];
 
 const Summary = () => {
+  const summaryRef = useRef(null);
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      gsap.from(".process-card", {
+        y: 24,
+        opacity: 0,
+        duration: 0.6,
+        stagger: 0.1,
+        ease: "power2.out",
+        clearProps: "transform",
+        scrollTrigger: {
+          trigger: summaryRef.current,
+          start: "top 80%",
+          once: true,
+        },
+      });
+    }, summaryRef);
+    return () => ctx.revert();
+  }, []);
+
   return (
-    <section id="about" className="w-full py-20 md:py-24 px-4 sm:px-6 lg:px-8">
+    <section
+      ref={summaryRef}
+      id="about"
+      className="w-full py-20 md:py-24 px-4 sm:px-6 lg:px-8 bg-[#EDF1F7]"
+    >
       <div className="max-w-6xl mx-auto space-y-20">
-        {/* About + Process */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           <div className="lg:col-span-5">
-            <span className="text-xs font-bold uppercase tracking-widest text-blue-600">
+            <span className="text-xs font-bold uppercase tracking-widest text-indigo-600">
               About Me
             </span>
             <h2 className="mt-2 text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight">
@@ -54,9 +82,9 @@ const Summary = () => {
             {processSteps.map((item) => (
               <div
                 key={item.step}
-                className="p-5 rounded-2xl bg-white border border-slate-200"
+                className="process-card p-5 rounded-2xl bg-[#F8FAFC] border border-slate-300/80 hover:border-indigo-400 hover:-translate-y-1 transition-all duration-300"
               >
-                <span className="text-xs font-mono font-bold text-blue-600">
+                <span className="text-xs font-mono font-bold text-indigo-600">
                   STEP {item.step}
                 </span>
                 <h3 className="mt-2 text-base font-bold text-slate-900">
@@ -73,10 +101,12 @@ const Summary = () => {
         {/* High-Conversion Contact Banner */}
         <div
           id="contact"
-          className="rounded-3xl bg-slate-900 text-white p-8 sm:p-12 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8"
+          className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-indigo-950 text-white p-8 sm:p-12 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8 shadow-xl shadow-slate-900/15"
         >
-          <div className="max-w-xl">
-            <span className="text-xs font-semibold uppercase tracking-widest text-blue-400">
+          <div className="pointer-events-none absolute -top-20 -right-20 w-72 h-72 rounded-full bg-indigo-500/20 blur-3xl" />
+
+          <div className="relative max-w-xl">
+            <span className="text-xs font-semibold uppercase tracking-widest text-indigo-300">
               Let’s Work Together
             </span>
             <h2 className="mt-2 text-2xl sm:text-4xl font-bold tracking-tight">
@@ -89,20 +119,19 @@ const Summary = () => {
             </p>
           </div>
 
-          <div className="flex flex-wrap gap-3.5 shrink-0">
+          <div className="relative flex flex-wrap gap-3.5 shrink-0">
             <a
               href="mailto:faizansaikh830@gmail.com"
-              className="px-6 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-medium text-sm sm:text-base transition-colors"
+              className="px-6 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 hover:-translate-y-0.5 text-white font-medium text-sm sm:text-base transition-all shadow-md"
             >
               Email Me
             </a>
 
-            {/* Apna WhatsApp number 91XXXXXXXXXX format mein replace kar lena */}
             <a
-              href="https://wa.me/91XXXXXXXXXX?text=Hi%20Faizan%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20connect."
+              href="https://wa.me/917835901533?text=Hi%20Faizan%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20connect."
               target="_blank"
               rel="noopener noreferrer"
-              className="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white font-medium text-sm sm:text-base transition-colors"
+              className="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 hover:-translate-y-0.5 border border-white/15 text-white font-medium text-sm sm:text-base transition-all"
             >
               Chat on WhatsApp
             </a>

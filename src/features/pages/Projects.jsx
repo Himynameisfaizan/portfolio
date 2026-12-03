@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import React, { useState, useEffect, useRef } from "react";
+import { gsap } from "gsap";
 
 const projectsData = [
   {
@@ -11,7 +12,7 @@ const projectsData = [
     tags: ["PHP", "MySQL", "Bootstrap", "JavaScript", "SEO URLs"],
     img: "/projects/go2exportmart.png",
     link: "https://go2exportmart.com/",
-    accent: "from-blue-600 to-indigo-600",
+    accent: "from-indigo-600 to-blue-600",
   },
   {
     id: "02",
@@ -47,7 +48,7 @@ const projectsData = [
     tags: ["PHP", "REST API", "MySQL", "JavaScript", "Hostinger"],
     img: "/projects/printmont.png",
     link: "https://printmont.me/",
-    accent: "from-violet-600 to-purple-600",
+    accent: "from-violet-600 to-indigo-600",
   },
   {
     id: "05",
@@ -83,7 +84,7 @@ const projectsData = [
     tags: ["React.js", "Tailwind CSS", "MySQL", "SMTP Mailer"],
     img: "/projects/globsure.png",
     link: "https://globsureinternational.com/",
-    accent: "from-sky-600 to-blue-700",
+    accent: "from-sky-600 to-indigo-700",
   },
   {
     id: "08",
@@ -117,25 +118,25 @@ const ProjectCard = ({ project }) => {
   const [imgError, setImgError] = useState(false);
 
   return (
-    <article className="group bg-white rounded-2xl border border-slate-200 overflow-hidden hover:border-blue-300 hover:shadow-xl hover:shadow-slate-200/70 transition-all duration-300 flex flex-col">
+    <article className="project-card group bg-[#F8FAFC] rounded-2xl border border-slate-300/80 overflow-hidden hover:border-indigo-400 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-indigo-900/10 transition-all duration-300 flex flex-col">
       {/* Browser Mockup Frame */}
-      <div className="bg-slate-100 border-b border-slate-200 px-3.5 py-2 flex items-center justify-between">
+      <div className="bg-[#E6ECF4] border-b border-slate-300/70 px-3.5 py-2 flex items-center justify-between">
         <div className="flex items-center gap-1.5">
-          <span className="w-2.5 h-2.5 rounded-full bg-slate-300 group-hover:bg-rose-400 transition-colors"></span>
-          <span className="w-2.5 h-2.5 rounded-full bg-slate-300 group-hover:bg-amber-400 transition-colors"></span>
-          <span className="w-2.5 h-2.5 rounded-full bg-slate-300 group-hover:bg-emerald-400 transition-colors"></span>
+          <span className="w-2.5 h-2.5 rounded-full bg-slate-400/70 group-hover:bg-rose-400 transition-colors"></span>
+          <span className="w-2.5 h-2.5 rounded-full bg-slate-400/70 group-hover:bg-amber-400 transition-colors"></span>
+          <span className="w-2.5 h-2.5 rounded-full bg-slate-400/70 group-hover:bg-emerald-400 transition-colors"></span>
         </div>
-        <span className="text-[11px] text-slate-400 font-mono truncate max-w-[180px]">
+        <span className="text-[11px] text-slate-500 font-mono truncate max-w-[180px]">
           {project.link.replace(/^https?:\/\//, "").replace(/\/$/, "")}
         </span>
       </div>
 
-      {/* Preview Thumbnail with Safe Fallback */}
+      {/* Preview Thumbnail */}
       <a
         href={project.link}
         target="_blank"
         rel="noopener noreferrer"
-        className="relative aspect-[16/10] w-full overflow-hidden bg-slate-100 block"
+        className="relative aspect-[16/10] w-full overflow-hidden bg-slate-200 block"
       >
         {!imgError ? (
           <img
@@ -149,27 +150,27 @@ const ProjectCard = ({ project }) => {
           <div
             className={`w-full h-full bg-gradient-to-br ${project.accent} p-6 flex flex-col justify-between text-white`}
           >
-            <span className="text-xs font-mono uppercase tracking-widest opacity-80">
+            <span className="text-xs font-mono uppercase tracking-widest opacity-85">
               {project.type}
             </span>
             <div>
               <p className="text-2xl font-bold font-display">{project.name}</p>
-              <p className="text-xs opacity-85 mt-1">Click to visit live website ↗</p>
+              <p className="text-xs opacity-90 mt-1">Click to visit live website ↗</p>
             </div>
           </div>
         )}
       </a>
 
-      {/* Card Body */}
+      {/* Card Content */}
       <div className="p-5 sm:p-6 flex flex-col flex-1">
         <div className="flex items-center justify-between gap-2 mb-2">
-          <span className="text-xs font-semibold uppercase tracking-wider text-blue-600">
+          <span className="text-xs font-semibold uppercase tracking-wider text-indigo-600">
             {project.type}
           </span>
           <span className="text-xs font-mono text-slate-400">#{project.id}</span>
         </div>
 
-        <h3 className="text-xl font-bold text-slate-900 group-hover:text-blue-600 transition-colors">
+        <h3 className="text-xl font-bold text-slate-900 group-hover:text-indigo-600 transition-colors">
           {project.name}
         </h3>
 
@@ -177,25 +178,23 @@ const ProjectCard = ({ project }) => {
           {project.description}
         </p>
 
-        {/* Tech Tags */}
         <div className="mt-4 flex flex-wrap gap-1.5">
           {project.tags.map((tag) => (
             <span
               key={tag}
-              className="px-2.5 py-1 text-xs font-medium rounded-md bg-slate-100 text-slate-700"
+              className="px-2.5 py-1 text-xs font-medium rounded-md bg-[#E8EEF6] text-slate-700"
             >
               {tag}
             </span>
           ))}
         </div>
 
-        {/* Action Link */}
-        <div className="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between">
+        <div className="mt-5 pt-4 border-t border-slate-200/80 flex items-center justify-between">
           <a
             href={project.link}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-900 hover:text-blue-600 transition-colors"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-900 hover:text-indigo-600 transition-colors"
           >
             Visit Live Site
             <svg
@@ -205,7 +204,11 @@ const ProjectCard = ({ project }) => {
               strokeWidth="2"
               viewBox="0 0 24 24"
             >
-              <path strokeLinecap="round" strokeLinejoin="round" d="M7 17L17 7M7 7h10v10" />
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M7 17L17 7M7 7h10v10"
+              />
             </svg>
           </a>
         </div>
@@ -216,22 +219,41 @@ const ProjectCard = ({ project }) => {
 
 const Projects = () => {
   const [activeCategory, setActiveCategory] = useState("All");
+  const gridRef = useRef(null);
 
   const filteredProjects =
     activeCategory === "All"
       ? projectsData
       : projectsData.filter((item) => item.category === activeCategory);
 
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        ".project-card",
+        { y: 24, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.45,
+          stagger: 0.06,
+          ease: "power2.out",
+          clearProps: "transform",
+        }
+      );
+    }, gridRef);
+
+    return () => ctx.revert();
+  }, [activeCategory]);
+
   return (
     <section
       id="projects"
-      className="w-full py-20 md:py-24 px-4 sm:px-6 lg:px-8"
+      className="w-full py-20 md:py-24 px-4 sm:px-6 lg:px-8 bg-[#EDF1F7]"
     >
       <div className="max-w-6xl mx-auto">
-        {/* Section Header + Filters */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div>
-            <span className="text-xs font-bold uppercase tracking-widest text-blue-600">
+            <span className="text-xs font-bold uppercase tracking-widest text-indigo-600">
               Selected Live Work
             </span>
             <h2 className="mt-2 text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight">
@@ -248,10 +270,10 @@ const Projects = () => {
               <button
                 key={cat}
                 onClick={() => setActiveCategory(cat)}
-                className={`px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all cursor-pointer ${
+                className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all cursor-pointer ${
                   activeCategory === cat
                     ? "bg-slate-900 text-white shadow-sm"
-                    : "bg-white text-slate-600 border border-slate-200 hover:border-slate-400"
+                    : "bg-[#F8FAFC] text-slate-600 border border-slate-300/80 hover:border-indigo-400 hover:text-indigo-600"
                 }`}
               >
                 {cat}
@@ -260,8 +282,10 @@ const Projects = () => {
           </div>
         </div>
 
-        {/* Projects Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
+        <div
+          ref={gridRef}
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7"
+        >
           {filteredProjects.map((project) => (
             <ProjectCard key={project.id} project={project} />
           ))}

@@ -1,5 +1,9 @@
 import React, { useEffect } from "react";
 import Lenis from "@studio-freight/lenis";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
 
 export default function SmoothScroll({ children }) {
   useEffect(() => {
@@ -9,6 +13,8 @@ export default function SmoothScroll({ children }) {
       smoothWheel: true,
     });
 
+    lenis.on("scroll", ScrollTrigger.update);
+
     let rafId;
     function raf(time) {
       lenis.raf(time);
@@ -16,7 +22,6 @@ export default function SmoothScroll({ children }) {
     }
     rafId = requestAnimationFrame(raf);
 
-    // Anchor links (#projects, #contact, etc.) ke liye smooth scroll
     const handleAnchorClick = (e) => {
       const anchor = e.target.closest('a[href^="#"]');
       if (!anchor) return;

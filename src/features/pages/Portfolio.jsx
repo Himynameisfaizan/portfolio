@@ -8,7 +8,7 @@ import Summary from "./Summary";
 
 const Portfolio = () => {
   return (
-    <main className="w-full bg-[#FAFAFA] text-slate-900 selection:bg-blue-600 selection:text-white">
+    <main className="w-full bg-[#EDF1F7] text-slate-900 selection:bg-indigo-600 selection:text-white">
       <Hero />
       <Projects />
       <Intro />

@@ -7,7 +7,7 @@ import Portfolio from "../features/pages/Portfolio";
 function App() {
   return (
     <SmoothScroll>
-      <div className="min-h-screen w-full bg-[#FAFAFA] text-slate-900 overflow-x-clip flex flex-col">
+      <div className="min-h-screen w-full bg-[#EDF1F7] text-slate-900 overflow-x-clip flex flex-col">
         <Header />
         <div className="flex-1 w-full">
           <Portfolio />
