@@ -8,7 +8,7 @@ const App = () => {
   return (
     <>
       <SmoothScroll>
-        <div className="bg-[#212121] text-white min-h-screen w-full" id="home">
+        <div className="bg-[#fafafa] text-white min-h-screen w-full" id="home">
           <Header />
           <main className="px-4 sm:px-6 md:px-8 py-8 sm:py-10 md:py-16 lg:py-20">
             <Portfolio />

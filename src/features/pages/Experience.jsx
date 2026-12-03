@@ -1,40 +1,111 @@
 import React from "react";
 
+const experienceData = [
+  {
+    company: "Digital Web Trackers",
+    role: "Website Developer & Designer",
+    duration: "March 2026 – Present",
+    location: "New Delhi, India",
+    current: true,
+    highlights: [
+      "Designed and developed responsive PHP, Laravel, and MySQL business websites for B2B exporters, manufacturers, and e-commerce clients (including Go2ExportMart, BestOK, The Mona Motors, and Printmont).",
+      "Implemented modular PHP architectures with shared header/footer includes, dynamic product catalogs, blogs, and SEO-friendly Apache .htaccess routing.",
+      "Handled complete testing on local XAMPP environments before deploying clean, fast-loading builds to live Hostinger servers.",
+    ],
+    tech: ["PHP", "Laravel", "MySQL", "Bootstrap", "JavaScript", "jQuery", "AJAX", "Hostinger"],
+  },
+  {
+    company: "Do It Creation",
+    role: "Full Stack Developer",
+    duration: "Jan 2025 – Feb 2026",
+    location: "New Delhi, India",
+    current: false,
+    highlights: [
+      "Transitioned agency delivery from basic WordPress templates to custom-coded web applications using React, Next.js, PHP, and Laravel.",
+      "Built scalable frontend interfaces and backend database workflows, integrating payment gateways like Razorpay and PayPal for live client platforms.",
+      "Collaborated directly on client requirements to deliver production-ready projects on tight timelines, helping expand agency capabilities.",
+    ],
+    tech: ["React.js", "Next.js", "Core PHP", "Laravel", "MySQL", "MongoDB", "Tailwind CSS"],
+  },
+];
+
 const Experience = () => {
   return (
-    <>
-      <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 md:px-8" id="experience">
-        <div className="flex items-center gap-3 md:gap-4">
-          <img
-            src="/icons/tools/stack.png"
-            className="animate-[spin_5s_linear_infinite] w-5 md:w-6 object-contain"
-            alt="img"
-          />
-          <span className="text-base md:text-xl text-[#b5b5b5] font-medium">
-            MY EXPERIENCE
+    <section
+      id="experience"
+      className="w-full py-20 md:py-24 px-4 sm:px-6 lg:px-8"
+    >
+      <div className="max-w-6xl mx-auto">
+        <div className="mb-12">
+          <span className="text-xs font-bold uppercase tracking-widest text-blue-600">
+            Career Journey
           </span>
+          <h2 className="mt-2 text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight">
+            Professional Experience
+          </h2>
         </div>
-        <div className="flex flex-col gap-8 py-8 md:py-10">
-          <div className="flex flex-col xl:items-start lg:flex-row lg:items-start justify-between gap-8">
-            <div className="flex flex-col gap-3 w-full lg:w-[60%]">
-              <span className="text-base md:text-lg text-[#b5b5b5]">Do It Creation</span>
-              <h3 className="text-3xl sm:text-4xl md:text-5xl lg:text-5xl text-[#dedede] font-['anton']">
-                Full Stack Developer
-              </h3>
-              <span className="text-base md:text-lg text-[#b5b5b5]">May 2025 - May 2026</span>
+
+        <div className="relative border-l-2 border-slate-200 ml-3 sm:ml-4 space-y-10">
+          {experienceData.map((exp) => (
+            <div key={exp.company} className="relative pl-7 sm:pl-10">
+              {/* Timeline Dot */}
+              <span
+                className={`absolute -left-[9px] top-1.5 w-4 h-4 rounded-full border-2 border-white ${
+                  exp.current ? "bg-blue-600 ring-4 ring-blue-100" : "bg-slate-400"
+                }`}
+              />
+
+              <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-7 shadow-sm">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-100">
+                  <div>
+                    <div className="flex items-center gap-2.5 flex-wrap">
+                      <h3 className="text-xl sm:text-2xl font-bold text-slate-900">
+                        {exp.role}
+                      </h3>
+                      {exp.current && (
+                        <span className="px-2.5 py-0.5 text-xs font-semibold rounded-full bg-blue-50 text-blue-700 border border-blue-200">
+                          Current
+                        </span>
+                      )}
+                    </div>
+                    <p className="text-sm sm:text-base font-medium text-blue-600 mt-0.5">
+                      {exp.company} · <span className="text-slate-500 font-normal">{exp.location}</span>
+                    </p>
+                  </div>
+
+                  <span className="text-xs sm:text-sm font-medium text-slate-500 bg-slate-100 px-3 py-1.5 rounded-lg self-start sm:self-center">
+                    {exp.duration}
+                  </span>
+                </div>
+
+                <ul className="mt-4 space-y-2.5">
+                  {exp.highlights.map((point, idx) => (
+                    <li
+                      key={idx}
+                      className="flex items-start gap-2.5 text-sm sm:text-base text-slate-600 leading-relaxed"
+                    >
+                      <span className="mt-2 w-1.5 h-1.5 rounded-full bg-blue-600 shrink-0" />
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="mt-5 flex flex-wrap gap-2">
+                  {exp.tech.map((item) => (
+                    <span
+                      key={item}
+                      className="px-2.5 py-1 text-xs font-medium rounded-md bg-slate-50 border border-slate-200 text-slate-700"
+                    >
+                      {item}
+                    </span>
+                  ))}
+                </div>
+              </div>
             </div>
-            <div className="w-full lg:w-[50%] text-justify">
-              <p className="text-sm sm:text-base md:text-lg text-[#afafaf] leading-6 md:leading-7">
-                Working here has been a great experience that really helped me grow as a developer. I took the initiative to move the company from basic WordPress sites to building complex, custom-coded web applications. By taking full responsibility for these bigger projects, I helped the company bring in larger clients and open up new business opportunities.
-              </p>
-              <p className="text-sm sm:text-base md:text-lg text-[#afafaf] leading-6 md:leading-7 pt-3">
-                On the technical side, I built fast and scalable frontend and backend solutions while managing databases smoothly. I focused on writing clean code, delivering projects quickly, and learning new technologies along the way. It felt amazing to see my work directly help the company grow and succeed.
-              </p>
-            </div>
-          </div>
+          ))}
         </div>
       </div>
-    </>
+    </section>
   );
 };
 
