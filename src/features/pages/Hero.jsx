@@ -71,7 +71,7 @@ const Hero = () => {
       {/* Eye-Soothing Ambient Gradient Aura */}
       <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
         <div className="animate-float-slow absolute -top-24 -left-24 w-96 h-96 rounded-full bg-indigo-300/25 blur-3xl" />
-        <div className="animate-float-delayed absolute top-16 -right-24 w-[28rem] h-[28rem] rounded-full bg-sky-300/25 blur-3xl" />
+        <div className="animate-float-delayed absolute top-16 -right-24 w-md h-112 rounded-full bg-sky-300/25 blur-3xl" />
         <div
           className="absolute inset-0 opacity-35"
           style={{
@@ -94,7 +94,7 @@ const Hero = () => {
 
           <h1 className="hero-animate text-4xl sm:text-5xl lg:text-[3.5rem] font-bold tracking-tight text-slate-900 leading-[1.08]">
             Full-Stack Website{" "}
-            <span className="bg-gradient-to-r from-indigo-600 via-blue-600 to-teal-600 bg-clip-text text-transparent">
+            <span className="bg-linear-to-r from-indigo-600 via-blue-600 to-teal-600 bg-clip-text text-transparent">
               Developer
             </span>{" "}
             & UI Designer.

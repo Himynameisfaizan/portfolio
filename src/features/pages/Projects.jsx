@@ -126,7 +126,7 @@ const ProjectCard = ({ project }) => {
           <span className="w-2.5 h-2.5 rounded-full bg-slate-400/70 group-hover:bg-amber-400 transition-colors"></span>
           <span className="w-2.5 h-2.5 rounded-full bg-slate-400/70 group-hover:bg-emerald-400 transition-colors"></span>
         </div>
-        <span className="text-[11px] text-slate-500 font-mono truncate max-w-[180px]">
+        <span className="text-[11px] text-slate-500 font-mono truncate max-w-45">
           {project.link.replace(/^https?:\/\//, "").replace(/\/$/, "")}
         </span>
       </div>
@@ -136,7 +136,7 @@ const ProjectCard = ({ project }) => {
         href={project.link}
         target="_blank"
         rel="noopener noreferrer"
-        className="relative aspect-[16/10] w-full overflow-hidden bg-slate-200 block"
+        className="relative aspect-16/10 w-full overflow-hidden bg-slate-200 block"
       >
         {!imgError ? (
           <img
@@ -148,7 +148,7 @@ const ProjectCard = ({ project }) => {
           />
         ) : (
           <div
-            className={`w-full h-full bg-gradient-to-br ${project.accent} p-6 flex flex-col justify-between text-white`}
+            className={`w-full h-full bg-linear-to-br ${project.accent} p-6 flex flex-col justify-between text-white`}
           >
             <span className="text-xs font-mono uppercase tracking-widest opacity-85">
               {project.type}

@@ -1,8 +1,8 @@
 import React from "react";
 import SmoothScroll from "../components/SmoothScroll";
-import Header from "../components/header_footer/Header";
 import Footer from "../components/header_footer/Footer";
 import Portfolio from "../features/pages/Portfolio";
+import Header from "../components/header_FOOTER/Header";
 
 function App() {
   return (

@@ -43,7 +43,7 @@ const Header = () => {
     >
       {/* Scroll Progress Indicator */}
       <div
-        className="h-[2.5px] bg-gradient-to-r from-indigo-600 via-blue-600 to-teal-500 transition-[width] duration-150"
+        className="h-[2.5px] bg-linear-to-r from-indigo-600 via-blue-600 to-teal-500 transition-[width] duration-150"
         style={{ width: `${progress}%` }}
       />
 
@@ -54,7 +54,7 @@ const Header = () => {
           onClick={() => setIsOpen(false)}
           className="group flex items-center gap-2.5 text-lg sm:text-xl font-bold tracking-tight text-slate-900 font-display"
         >
-          <span className="w-9 h-9 rounded-xl bg-gradient-to-br from-slate-900 to-indigo-900 flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform shrink-0">
+          <span className="w-9 h-9 rounded-xl bg-linear-to-br from-slate-900 to-indigo-900 flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform shrink-0">
             <svg
               viewBox="0 0 24 24"
               className="w-4 h-4 text-white"
@@ -78,7 +78,7 @@ const Header = () => {
             <a
               key={item.name}
               href={item.href}
-              className="relative text-sm font-medium text-slate-600 hover:text-indigo-600 transition-colors after:content-[''] after:absolute after:left-0 after:-bottom-1 after:h-[2px] after:w-0 after:bg-indigo-600 after:transition-all hover:after:w-full"
+              className="relative text-sm font-medium text-slate-600 hover:text-indigo-600 transition-colors after:content-[''] after:absolute after:left-0 after:-bottom-1 after:h-0.5 after:w-0 after:bg-indigo-600 after:transition-all hover:after:w-full"
             >
               {item.name}
             </a>
@@ -119,7 +119,7 @@ const Header = () => {
       {/* Mobile Drawer */}
       <div
         className={`md:hidden overflow-hidden transition-all duration-300 bg-[#F4F7FB] border-b border-slate-300/80 ${
-          isOpen ? "max-h-[480px] opacity-100" : "max-h-0 opacity-0 border-b-0"
+          isOpen ? "max-h-120 opacity-100" : "max-h-0 opacity-0 border-b-0"
         }`}
       >
         <div className="px-4 pt-3 pb-6 space-y-4">

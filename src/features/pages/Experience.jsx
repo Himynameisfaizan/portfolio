@@ -75,7 +75,7 @@ const Experience = () => {
           {experienceData.map((exp) => (
             <div key={exp.company} className="exp-card relative pl-7 sm:pl-10">
               <span
-                className={`absolute -left-[9px] top-1.5 w-4 h-4 rounded-full border-2 border-[#EDF1F7] ${
+                className={`absolute -left-2.25 top-1.5 w-4 h-4 rounded-full border-2 border-[#EDF1F7] ${
                   exp.current ? "bg-indigo-600 ring-4 ring-indigo-200" : "bg-slate-400"
                 }`}
               />
