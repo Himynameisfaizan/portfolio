@@ -1,210 +1,274 @@
-import React, { useState, useRef } from "react";
-import { gsap } from "gsap";
+import React, { useState } from "react";
 
 const projectsData = [
   {
     id: "01",
-    name: "Do it Creation",
-    tags: [
-      "Next.Js",
-      "TypeScript",
-      "GSAP",
-      "MongoDB",
-      "Bootstrap",
-      "Razorpay",
-    ],
-    img: "/projects/doitcreation.png",
-    link: "https://doitcreation.com/",
+    name: "Go2ExportMart",
+    category: "PHP & Full-Stack",
+    type: "B2B Export Marketplace",
+    description:
+      "Built responsive company profile layouts, structured product grids, and complete legal & compliance pages for a B2B trade platform.",
+    tags: ["PHP", "MySQL", "Bootstrap", "JavaScript", "SEO URLs"],
+    img: "/projects/go2exportmart.png",
+    link: "https://go2exportmart.com/",
+    accent: "from-blue-600 to-indigo-600",
   },
   {
     id: "02",
-    name: "Cert Ocean",
-    tags: ["Core PHP", "MySQL", "Tailwind CSS", "Bootstrap", "Paypal"],
-    img: "/projects/certocean.png",
-    link: "https://certocean.com/",
+    name: "BestOK",
+    category: "PHP & Full-Stack",
+    type: "Dynamic Product Catalog & Blog",
+    description:
+      "Developed a dynamic PHP & MySQL web application featuring modular product catalogs, blog architecture, and clean .htaccess routing.",
+    tags: ["Core PHP", "MySQL", "AJAX", ".htaccess", "Hostinger"],
+    img: "/projects/bestok.png",
+    link: "https://bestok.in/",
+    accent: "from-emerald-600 to-teal-600",
   },
   {
     id: "03",
-    name: "Globsure",
-    tags: ["React.Js", "Tailwind CSS", "SMTP Mailer", "MySQL"],
-    img: "/projects/globsure.png",
-    link: "https://globsureinternational.com/",
+    name: "The Mona Motors",
+    category: "PHP & Full-Stack",
+    type: "Automotive Business Website",
+    description:
+      "Designed and engineered a modern, mobile-first corporate website with modular PHP includes, smooth scroll transitions, and fast load times.",
+    tags: ["PHP", "HTML5/CSS3", "Bootstrap", "jQuery"],
+    img: "/projects/themonamotors.png",
+    link: "https://themonamotors.com/",
+    accent: "from-slate-800 to-slate-600",
   },
   {
     id: "04",
-    name: "Happy Little Feet",
-    tags: ["Wordpress", "WooCommerce", "Elementor", "Shiprocket", "Razorpay"],
-    img: "/projects/happylittlefeet.png",
-    link: "https://happylittlefeet.in/",
+    name: "Printmont",
+    category: "PHP & Full-Stack",
+    type: "API-Driven Print Platform",
+    description:
+      "Built and deployed an API-integrated PHP web platform with streamlined inquiry workflows and optimized production hosting.",
+    tags: ["PHP", "REST API", "MySQL", "JavaScript", "Hostinger"],
+    img: "/projects/printmont.png",
+    link: "https://printmont.me/",
+    accent: "from-violet-600 to-purple-600",
   },
   {
     id: "05",
-    name: "Intellectual",
+    name: "Do It Creation",
+    category: "React & Next.js",
+    type: "Agency Web Application",
+    description:
+      "Full-stack web application built with Next.js, TypeScript, GSAP animations, MongoDB backend, and Razorpay payment integration.",
+    tags: ["Next.js", "TypeScript", "GSAP", "MongoDB", "Razorpay"],
+    img: "/projects/doitcreation.png",
+    link: "https://doitcreation.com/",
+    accent: "from-amber-500 to-orange-600",
+  },
+  {
+    id: "06",
+    name: "Cert Ocean",
+    category: "PHP & Full-Stack",
+    type: "EdTech Certification Platform",
+    description:
+      "Custom PHP & MySQL platform with responsive course catalogs, enrollment forms, and PayPal checkout integration.",
+    tags: ["Core PHP", "MySQL", "Tailwind CSS", "PayPal"],
+    img: "/projects/certocean.png",
+    link: "https://certocean.com/",
+    accent: "from-cyan-600 to-blue-600",
+  },
+  {
+    id: "07",
+    name: "Globsure International",
+    category: "React & Next.js",
+    type: "Corporate Export Portal",
+    description:
+      "Interactive React.js frontend styled with Tailwind CSS, paired with MySQL database integration and automated SMTP inquiry routing.",
+    tags: ["React.js", "Tailwind CSS", "MySQL", "SMTP Mailer"],
+    img: "/projects/globsure.png",
+    link: "https://globsureinternational.com/",
+    accent: "from-sky-600 to-blue-700",
+  },
+  {
+    id: "08",
+    name: "Bilori Fashion",
+    category: "E-Commerce",
+    type: "Fashion & Apparel Showcase",
+    description:
+      "Clean, responsive storefront designed for smooth mobile browsing, clear product categorization, and brand-focused visuals.",
+    tags: ["PHP", "Bootstrap", "JavaScript", "Responsive UI"],
+    img: "/projects/bilorifashion.png",
+    link: "https://bilorifashion.com/",
+    accent: "from-rose-500 to-pink-600",
+  },
+  {
+    id: "09",
+    name: "Intellectual (IPCGV)",
+    category: "PHP & Full-Stack",
+    type: "Laravel Web Application",
+    description:
+      "Structured Laravel & MySQL application with clean MVC architecture and responsive Tailwind CSS interface.",
     tags: ["Laravel", "MySQL", "Tailwind CSS"],
     img: "/projects/ipcgv.png",
     link: "https://ipcgv.com/",
+    accent: "from-indigo-600 to-slate-800",
   },
 ];
 
-const Projects = () => {
-  const [hoveredId, setHoveredId] = useState(null);
+const categories = ["All", "PHP & Full-Stack", "React & Next.js", "E-Commerce"];
 
-  const handleMouseEnter = (id) => {
-    setHoveredId(id);
-  };
+const ProjectCard = ({ project }) => {
+  const [imgError, setImgError] = useState(false);
 
-  const handleMouseLeave = () => {
-    setHoveredId(null);
-  };
   return (
-    <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 md:px-8 py-8 md:py-0 md:pt-10 overflow-hidden" id="projects">
-      <div className="flex items-center gap-3 md:gap-4">
-        <img
-          src="/icons/tools/stack.png"
-          className="animate-[spin_5s_linear_infinite] w-5 md:w-6 object-contain"
-          alt="img"
-        />
-
-        <span className="text-base md:text-xl text-[#b5b5b5] font-medium">
-          SELECTED PROJECTS
+    <article className="group bg-white rounded-2xl border border-slate-200 overflow-hidden hover:border-blue-300 hover:shadow-xl hover:shadow-slate-200/70 transition-all duration-300 flex flex-col">
+      {/* Browser Mockup Frame */}
+      <div className="bg-slate-100 border-b border-slate-200 px-3.5 py-2 flex items-center justify-between">
+        <div className="flex items-center gap-1.5">
+          <span className="w-2.5 h-2.5 rounded-full bg-slate-300 group-hover:bg-rose-400 transition-colors"></span>
+          <span className="w-2.5 h-2.5 rounded-full bg-slate-300 group-hover:bg-amber-400 transition-colors"></span>
+          <span className="w-2.5 h-2.5 rounded-full bg-slate-300 group-hover:bg-emerald-400 transition-colors"></span>
+        </div>
+        <span className="text-[11px] text-slate-400 font-mono truncate max-w-[180px]">
+          {project.link.replace(/^https?:\/\//, "").replace(/\/$/, "")}
         </span>
       </div>
-      <div className="flex flex-col">
-         {projectsData.map((project) => (
-             <a href={project.link} target="_blank" rel="noopener noreferrer" key={project.id}>
-             <ProjectRow
-            key={project.id}
-            project={project}
-            isAnyHovered={hoveredId !== null}
-            isCurrentHovered={hoveredId === project.id}
-            onMouseEnter={() => handleMouseEnter(project.id)}
-            onMouseLeave={handleMouseLeave}
-            />
-            </a>
-        ))}
+
+      {/* Preview Thumbnail with Safe Fallback */}
+      <a
+        href={project.link}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="relative aspect-[16/10] w-full overflow-hidden bg-slate-100 block"
+      >
+        {!imgError ? (
+          <img
+            src={project.img}
+            alt={`${project.name} website preview`}
+            onError={() => setImgError(true)}
+            loading="lazy"
+            className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+          />
+        ) : (
+          <div
+            className={`w-full h-full bg-gradient-to-br ${project.accent} p-6 flex flex-col justify-between text-white`}
+          >
+            <span className="text-xs font-mono uppercase tracking-widest opacity-80">
+              {project.type}
+            </span>
+            <div>
+              <p className="text-2xl font-bold font-display">{project.name}</p>
+              <p className="text-xs opacity-85 mt-1">Click to visit live website ↗</p>
+            </div>
+          </div>
+        )}
+      </a>
+
+      {/* Card Body */}
+      <div className="p-5 sm:p-6 flex flex-col flex-1">
+        <div className="flex items-center justify-between gap-2 mb-2">
+          <span className="text-xs font-semibold uppercase tracking-wider text-blue-600">
+            {project.type}
+          </span>
+          <span className="text-xs font-mono text-slate-400">#{project.id}</span>
+        </div>
+
+        <h3 className="text-xl font-bold text-slate-900 group-hover:text-blue-600 transition-colors">
+          {project.name}
+        </h3>
+
+        <p className="mt-2 text-sm text-slate-600 leading-relaxed flex-1">
+          {project.description}
+        </p>
+
+        {/* Tech Tags */}
+        <div className="mt-4 flex flex-wrap gap-1.5">
+          {project.tags.map((tag) => (
+            <span
+              key={tag}
+              className="px-2.5 py-1 text-xs font-medium rounded-md bg-slate-100 text-slate-700"
+            >
+              {tag}
+            </span>
+          ))}
+        </div>
+
+        {/* Action Link */}
+        <div className="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between">
+          <a
+            href={project.link}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-900 hover:text-blue-600 transition-colors"
+          >
+            Visit Live Site
+            <svg
+              className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              viewBox="0 0 24 24"
+            >
+              <path strokeLinecap="round" strokeLinejoin="round" d="M7 17L17 7M7 7h10v10" />
+            </svg>
+          </a>
+        </div>
       </div>
-    </div>
+    </article>
   );
 };
 
-function ProjectRow({
-  project,
-  isAnyHovered,
-  isCurrentHovered,
-  onMouseEnter,
-  onMouseLeave,
-}) {
-  const imageRef = useRef(null);
-  const textRef = useRef(null);
+const Projects = () => {
+  const [activeCategory, setActiveCategory] = useState("All");
 
-  const handleMouseMove = (e) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-
-    gsap.to(imageRef.current, {
-      x: x,
-      y: y,
-      duration: 0.4,
-      ease: "power3.out",
-      overwrite: "auto",
-    });
-  };
-
-  const handleRowEnter = () => {
-    onMouseEnter();
-
-    gsap.to(imageRef.current, {
-      scale: 1,
-      opacity: 1,
-      duration: 0.3,
-      ease: "power2.out",
-    });
-
-    gsap.to(textRef.current, {
-      clipPath: "polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)",
-      duration: 0.4,
-      ease: "power2.out",
-    });
-  };
-
-  const handleRowLeave = () => {
-    onMouseLeave();
-
-    gsap.to(imageRef.current, {
-      scale: 0,
-      opacity: 0,
-      duration: 0.3,
-      ease: "power2.in",
-    });
-
-    gsap.to(textRef.current, {
-      clipPath: "polygon(0% 0%, 0% 0%, 0% 100%, 0% 100%)",
-      duration: 0.4,
-      ease: "power2.in",
-    });
-  };
+  const filteredProjects =
+    activeCategory === "All"
+      ? projectsData
+      : projectsData.filter((item) => item.category === activeCategory);
 
   return (
-    <div
-      className={`relative flex flex-col sm:flex-row pb-2 pt-6 md:pt-10 gap-3 md:gap-5 border-b border-[#afafaf44] cursor-pointer transition-opacity duration-500 ease-out z-10
-        ${isAnyHovered && !isCurrentHovered ? "opacity-20" : "opacity-100"}`}
-      onMouseEnter={handleRowEnter}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleRowLeave}
+    <section
+      id="projects"
+      className="w-full py-20 md:py-24 px-4 sm:px-6 lg:px-8"
     >
-      <div className="z-20 shrink-0">
-        <span className="font-['anton'] text-[#afafaf] text-sm md:text-base">_</span>
-        <span className="font-['anton'] text-[#afafaf] text-sm md:text-base">{project.id}</span>
-        <span className="font-['anton'] text-[#afafaf] text-sm md:text-base">.</span>
-      </div>
+      <div className="max-w-6xl mx-auto">
+        {/* Section Header + Filters */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div>
+            <span className="text-xs font-bold uppercase tracking-widest text-blue-600">
+              Selected Live Work
+            </span>
+            <h2 className="mt-2 text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight">
+              Websites & Apps Built for Real Businesses
+            </h2>
+            <p className="mt-2 text-slate-600 max-w-xl text-sm sm:text-base">
+              Production websites deployed for B2B exporters, manufacturers,
+              e-commerce brands, and growing agencies.
+            </p>
+          </div>
 
-      <div className="z-20 w-full">
-        <div className="relative inline-block select-none">
-          <p className="text-2xl sm:text-3xl md:text-4xl lg:text-6xl font-['anton'] text-[#dedede] leading-tight">
-            {project.name}
-          </p>
-
-          <p
-            ref={textRef}
-            className="absolute top-0 left-0 text-2xl sm:text-3xl md:text-4xl lg:text-6xl font-['anton'] text-[#FFAC40] pointer-events-none leading-tight"
-            style={{ clipPath: "polygon(0% 0%, 0% 0%, 0% 100%, 0% 100%)" }}
-          >
-            {project.name}
-          </p>
+          <div className="flex flex-wrap gap-2">
+            {categories.map((cat) => (
+              <button
+                key={cat}
+                onClick={() => setActiveCategory(cat)}
+                className={`px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all cursor-pointer ${
+                  activeCategory === cat
+                    ? "bg-slate-900 text-white shadow-sm"
+                    : "bg-white text-slate-600 border border-slate-200 hover:border-slate-400"
+                }`}
+              >
+                {cat}
+              </button>
+            ))}
+          </div>
         </div>
 
-        <div className="flex flex-wrap gap-1.5 md:gap-2 mt-2 items-center">
-          {project.tags.map((tag, i) => (
-            <React.Fragment key={tag}>
-              <span className="text-[#afafaf] font-medium text-[0.65rem] md:text-[0.75rem]">
-                {tag}
-              </span>
-              {i < project.tags.length - 1 && (
-                <div className="w-1 h-1 md:w-1.5 md:h-1.5 bg-[#b5b5b5] rounded-full"></div>
-              )}
-            </React.Fragment>
+        {/* Projects Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
+          {filteredProjects.map((project) => (
+            <ProjectCard key={project.id} project={project} />
           ))}
         </div>
       </div>
-
-      <div
-        ref={imageRef}
-        className="absolute pointer-events-none w-40 h-28 sm:w-52 md:w-64 lg:w-72 sm:h-32 md:h-40 lg:h-44 rounded-lg overflow-hidden shadow-2xl opacity-0 scale-0 z-50 origin-center"
-        style={{
-          transform: "translate(-50%, -50%)",
-          top: 0,
-          left: 0,
-        }}
-      >
-        <img
-          src={project.img}
-          alt={project.name}
-          className="w-full h-full object-cover object-top"
-        />
-      </div>
-    </div>
+    </section>
   );
-}
+};
 
 export default Projects;

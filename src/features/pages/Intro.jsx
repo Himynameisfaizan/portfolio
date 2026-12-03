@@ -1,16 +1,87 @@
 import React from "react";
 
+const services = [
+  {
+    number: "01",
+    title: "Business & Corporate Websites",
+    description:
+      "Clean, responsive, light-themed websites built to convert visitors into inquiries — optimized for mobile speed and search engines.",
+    deliverables: ["Custom UI Design", "Mobile-First Layout", "SEO-Friendly Structure"],
+  },
+  {
+    number: "02",
+    title: "Dynamic PHP, Laravel & MySQL Apps",
+    description:
+      "Scalable backend systems including dynamic product catalogs, blogs, inquiry management, and custom admin dashboards.",
+    deliverables: ["Modular PHP / Laravel", "MySQL Architecture", "REST APIs & AJAX"],
+  },
+  {
+    number: "03",
+    title: "Modern React & Frontend Interfaces",
+    description:
+      "Fast, interactive frontend interfaces using React, Tailwind CSS, Bootstrap, and smooth GSAP scroll animations.",
+    deliverables: ["React / Next.js UI", "Tailwind & Bootstrap", "Smooth Animations"],
+  },
+  {
+    number: "04",
+    title: "Redesign, SEO URLs & Live Deployment",
+    description:
+      "Upgrading outdated websites into modern responsive designs with clean Apache .htaccess routing and reliable Hostinger/cPanel launch.",
+    deliverables: [".htaccess Clean URLs", "Speed Optimization", "Production Deployment"],
+  },
+];
+
 const Intro = () => {
   return (
-    <div className="flex items-center w-full max-w-6xl mx-auto py-10 sm:py-20 md:py-20 lg:py-25 px-4 sm:px-6 md:px-8" id="intro">
-      <span className="text-lg sm:text-2xl md:text-4xl lg:text-5xl text-[#afafaf] font-light leading-relaxed sm:leading-10 md:leading-12 lg:leading-13.5 text-justify">
-        I am a versatile Full-Stack Developer with a genuine passion for every
-        layer of web development. From user-friendly frontend designs and
-        scalable backend systems to database management, I love turning ideas
-        into reality efficiently. I am an agile problem-solver who is always
-        eager to master new technologies and add value.
-      </span>
-    </div>
+    <section
+      id="services"
+      className="w-full py-20 md:py-24 px-4 sm:px-6 lg:px-8 bg-white border-y border-slate-200/80"
+    >
+      <div className="max-w-6xl mx-auto">
+        <div className="max-w-2xl mb-12">
+          <span className="text-xs font-bold uppercase tracking-widest text-blue-600">
+            What I Deliver
+          </span>
+          <h2 className="mt-2 text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight">
+            End-to-End Web Solutions, From UI to Live Server
+          </h2>
+          <p className="mt-3 text-slate-600 text-sm sm:text-base leading-relaxed">
+            Whether you are hiring for a product team or need a reliable
+            freelance developer for your business website, I handle design,
+            development, local testing, and live deployment.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {services.map((service) => (
+            <div
+              key={service.number}
+              className="p-6 sm:p-7 rounded-2xl bg-[#FAFAFA] border border-slate-200 hover:border-blue-300 hover:bg-white hover:shadow-md transition-all duration-300"
+            >
+              <span className="text-sm font-mono font-semibold text-blue-600">
+                {service.number}
+              </span>
+              <h3 className="mt-3 text-xl font-bold text-slate-900">
+                {service.title}
+              </h3>
+              <p className="mt-2.5 text-sm sm:text-base text-slate-600 leading-relaxed">
+                {service.description}
+              </p>
+              <div className="mt-5 flex flex-wrap gap-2">
+                {service.deliverables.map((item) => (
+                  <span
+                    key={item}
+                    className="px-2.5 py-1 rounded-md bg-white border border-slate-200 text-xs font-medium text-slate-700"
+                  >
+                    {item}
+                  </span>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
   );
 };
 

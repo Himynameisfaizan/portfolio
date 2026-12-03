@@ -10,16 +10,6 @@
     src: url(/public/fonts/robotoFlex.ttf);
 }
 
-html, body {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: 'roboto';
-}
-
-html.lenis, html.lenis body {
-  height: auto;
-}
 
 .lenis.lenis-smooth {
   scroll-behavior: auto !important;
@@ -27,4 +17,25 @@ html.lenis, html.lenis body {
 
 .lenis.lenis-smooth [data-lenis-prevent] {
   scroll-behavior: contain;
+}
+
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #fafafa;
+    color: #0f172a;
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    background-color: #fafafa;
+    color: #0f172a;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: "Space Grotesk", "Plus Jakarta Sans", sans-serif;
+  }
 }
