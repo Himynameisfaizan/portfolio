@@ -1,41 +1,31 @@
 @import "tailwindcss";
 
-@font-face {
-    font-family: 'anton';
-    src: url(/public/fonts/anton.ttf);
-}
-
-@font-face {
-    font-family: 'roboto';
-    src: url(/public/fonts/robotoFlex.ttf);
-}
-
-
-.lenis.lenis-smooth {
-  scroll-behavior: auto !important;
-}
-
-.lenis.lenis-smooth [data-lenis-prevent] {
-  scroll-behavior: contain;
-}
-
-
 @layer base {
-  html {
-    scroll-behavior: smooth;
+  * {
+    box-sizing: border-box;
+  }
+
+  html,
+  body,
+  #root {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100%;
     background-color: #fafafa;
     color: #0f172a;
     font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-  }
-
-  body {
-    background-color: #fafafa;
-    color: #0f172a;
-    overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
   }
 
-  h1, h2, h3, .font-display {
+  body {
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
     font-family: "Space Grotesk", "Plus Jakarta Sans", sans-serif;
   }
 }

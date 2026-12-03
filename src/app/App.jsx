@@ -1,25 +1,21 @@
 import React from "react";
-import Portfolio from "../features/pages/Portfolio";
-import Footer from "../components/header_footer/Footer";
 import SmoothScroll from "../components/SmoothScroll";
-import Header from "../components/header_FOOTER/Header";
+import Header from "../components/header_footer/Header";
+import Footer from "../components/header_footer/Footer";
+import Portfolio from "../features/pages/Portfolio";
 
-const App = () => {
+function App() {
   return (
-    <>
-      <SmoothScroll>
-        <div className="bg-[#fafafa] text-white min-h-screen w-full" id="home">
-          <Header />
-          <main className="px-4 sm:px-6 md:px-8 py-8 sm:py-10 md:py-16 lg:py-20">
-            <Portfolio />
-          </main>
-          <footer className="w-full">
-            <Footer />
-          </footer>
+    <SmoothScroll>
+      <div className="min-h-screen w-full bg-[#FAFAFA] text-slate-900 overflow-x-clip flex flex-col">
+        <Header />
+        <div className="flex-1 w-full">
+          <Portfolio />
         </div>
-      </SmoothScroll>
-    </>
+        <Footer />
+      </div>
+    </SmoothScroll>
   );
-};
+}
 
 export default App;

@@ -1,81 +1,35 @@
-import React, { useRef } from 'react';
-import { gsap } from 'gsap';
+import React from "react";
 
-export default function Button() {
-  const bgRef = useRef(null);
-  const textRef = useRef(null);
-
-  // Resume Download Logic
+export default function Button({ className = "" }) {
   const handleDownload = () => {
-    // Apne public folder mein rakhi hui resume file ka path yahan dalo
-    const resumeUrl = "/faizan.pdf"; 
     const link = document.createElement("a");
-    link.href = resumeUrl;
-    link.setAttribute("download", "Faizan_Resume.pdf"); // Download hone wale file ka naam
+    link.href = "/faizan.pdf";
+    link.setAttribute("download", "Faizan_Resume.pdf");
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
   };
 
-  // Mouse Enter: Yellow background aur text color smoothly animate hoga
-  const handleMouseEnter = () => {
-    // Yellow BG ko left se right stretch karenge
-    gsap.to(bgRef.current, {
-      clipPath: "polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)",
-      duration: 0.4,
-      ease: "power2.out",
-    });
-
-    // Dark Text overlay ko visual fill dene ke liye reveal karenge
-    gsap.to(textRef.current, {
-      clipPath: "polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)",
-      duration: 0.4,
-      ease: "power2.out",
-    });
-  };
-
-  // Mouse Leave: Sab vapas normal state mein reset hoga
-  const handleMouseLeave = () => {
-    gsap.to(bgRef.current, {
-      clipPath: "polygon(0% 0%, 0% 0%, 0% 100%, 0% 100%)",
-      duration: 0.4,
-      ease: "power2.inOut",
-    });
-
-    gsap.to(textRef.current, {
-      clipPath: "polygon(0% 0%, 0% 0%, 0% 100%, 0% 100%)",
-      duration: 0.4,
-      ease: "power2.inOut",
-    });
-  };
-
   return (
-    <div 
+    <button
+      type="button"
       onClick={handleDownload}
-      onMouseEnter={handleMouseEnter}
-      onMouseLeave={handleMouseLeave}
-      className="relative overflow-hidden w-fit inline-block border border-[#FFAC40] bg-[#FFAC40] py-3 px-6 cursor-pointer select-none group"
+      className={`inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white text-slate-800 border border-slate-300 text-sm sm:text-base font-medium hover:border-slate-900 hover:bg-slate-50 transition-colors cursor-pointer ${className}`}
     >
-      {/* 1. Dynamic Yellow Background Layer (Default Hidden via clipPath) */}
-      <div 
-        ref={bgRef}
-        className="absolute inset-0 bg-[#dedede]"
-        style={{ clipPath: "polygon(0% 0%, 0% 0%, 0% 100%, 0% 100%)" }}
-      />
-
-      {/* 2. Base Text Layer (Default Yellow Text) */}
-      <button className="relative z-10 font-['anton'] text-[#212121] text-lg tracking-wider cursor-pointer pointer-events-none">
-        DOWNLOAD RESUME
-      </button>
-
-      {/* 3. Text Overlay Layer (Hover par dark dikhane ke liye - left to right slide) */}
-      <button 
-        ref={textRef}
-        className="absolute top-1/2 left-6 -translate-y-1/2 z-20 font-['anton'] text-[#212121] text-lg tracking-wider cursor-pointer pointer-events-none whitespace-nowrap"
-        style={{ clipPath: "polygon(0% 0%, 0% 0%, 0% 100%, 0% 100%)" }}
+      Download Resume
+      <svg
+        className="w-4 h-4"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        viewBox="0 0 24 24"
       >
-        DOWNLOAD RESUME
-      </button>
-    </div>
+        <path
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          d="M12 4v12m0 0l-4-4m4 4l4-4M4 20h16"
+        />
+      </svg>
+    </button>
   );
 }

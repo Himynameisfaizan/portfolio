@@ -1,29 +1,40 @@
-// SmoothScroll.jsx
-import React, { useEffect } from 'react';
-import Lenis from '@studio-freight/lenis';
+import React, { useEffect } from "react";
+import Lenis from "@studio-freight/lenis";
 
 export default function SmoothScroll({ children }) {
   useEffect(() => {
-    // Lenis Initialize karna
     const lenis = new Lenis({
-      duration: 0.8,      // Kitna smooth chahiye (Seconds mein, default 1 hota hai)
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), // Easing function smoothly scroll karne ke liye
-      direction: 'vertical', // vertical / horizontal
-      gestureDirection: 'vertical',
-      smooth: true,
-      mouseMultiplier: 1, // Mouse sensitivity control
+      duration: 0.9,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
     });
 
-    // GSAP wagera ke functions ko smooth chalane ke liye requestAnimationFrame use hota hai
+    let rafId;
     function raf(time) {
       lenis.raf(time);
-      requestAnimationFrame(raf);
+      rafId = requestAnimationFrame(raf);
     }
+    rafId = requestAnimationFrame(raf);
 
-    requestAnimationFrame(raf);
+    // Anchor links (#projects, #contact, etc.) ke liye smooth scroll
+    const handleAnchorClick = (e) => {
+      const anchor = e.target.closest('a[href^="#"]');
+      if (!anchor) return;
+      const targetId = anchor.getAttribute("href");
+      if (targetId && targetId.length > 1) {
+        const targetEl = document.querySelector(targetId);
+        if (targetEl) {
+          e.preventDefault();
+          lenis.scrollTo(targetEl, { offset: -72 });
+        }
+      }
+    };
 
-    // Component unmount hone par lenis ko destroy karna zaroori hai (performance ke liye)
+    document.addEventListener("click", handleAnchorClick);
+
     return () => {
+      cancelAnimationFrame(rafId);
+      document.removeEventListener("click", handleAnchorClick);
       lenis.destroy();
     };
   }, []);

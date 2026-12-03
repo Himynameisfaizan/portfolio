@@ -1,66 +1,79 @@
 import React from "react";
 
 const Footer = () => {
-  return (
-    <>
-      <div className="w-full max-w-6xl mx-auto flex flex-col gap-3 md:gap-5 items-center justify-center py-6 md:py-8 px-4 sm:px-6 md:px-8">
-        <p className="text-[#dedede] font-medium text-base md:text-lg lg:text-lg text-center">
-          Have a project in mind? Let's discuss!
-        </p>
-        <h3 className="text-[#dedede] font-medium text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-['anton'] cursor-pointer hover:underline transition-all text-center">
-          <a
-            href="mailto:faizansaikh830@gmail.com"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            faizansaikh830@gmail.com
-          </a>
-        </h3>
-        <div className="flex gap-3 md:gap-5">
-          <a
-            href="https://wa.me/917835901533"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <img
-              src="/icons/tools/whatsapp.png"
-              className="w-5 md:w-6 object-contain hover:scale-110 transition-transform"
-              alt="whatsapp"
-            />
-          </a>
+  const year = new Date().getFullYear();
 
-          <a href="tel:+917835901533" target="_blank" rel="noopener noreferrer">
-            <img
-              src="/icons/tools/phone.png"
-              className="w-5 md:w-6 object-contain hover:scale-110 transition-transform"
-              alt="phone"
-            />
-          </a>
-          <a
-            href="https://github.com/Himynameisfaizan"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <img
-              src="/icons/tools/github.png"
-              className="w-5 md:w-6 object-contain hover:scale-110 transition-transform"
-              alt="github"
-            />
-          </a>
-          <a
-            href="https://www.linkedin.com/in/faizan-sheikh-18791b285/"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <img
-              src="/icons/tools/linkedin.png"
-              className="w-5 md:w-6 object-contain hover:scale-110 transition-transform"
-              alt="linkedin"
-            />
-          </a>
+  return (
+    <footer className="w-full bg-white border-t border-slate-200">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+        <div className="flex flex-col md:flex-row items-center justify-between gap-6">
+          {/* Left: Brand & Email */}
+          <div className="text-center md:text-left">
+            <a
+              href="#home"
+              className="text-lg font-bold text-slate-900 font-display"
+            >
+              Faizan<span className="text-blue-600">.</span>
+            </a>
+            <p className="text-sm text-slate-500 mt-1">
+              Full-Stack Website Developer & UI Designer · New Delhi, India
+            </p>
+            <a
+              href="mailto:faizansaikh830@gmail.com"
+              className="inline-block mt-2 text-sm sm:text-base font-semibold text-slate-900 hover:text-blue-600 transition-colors break-all"
+            >
+              faizansaikh830@gmail.com
+            </a>
+          </div>
+
+          {/* Right: Social & Direct Links */}
+          <div className="flex flex-wrap items-center justify-center gap-2.5">
+            <a
+              href="https://wa.me/917835901533"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="WhatsApp"
+              className="px-3.5 py-2 rounded-lg border border-slate-200 text-xs sm:text-sm font-medium text-slate-700 hover:border-emerald-500 hover:text-emerald-600 hover:bg-emerald-50/50 transition-colors"
+            >
+              WhatsApp
+            </a>
+
+            <a
+              href="tel:+917835901533"
+              aria-label="Call Faizan"
+              className="px-3.5 py-2 rounded-lg border border-slate-200 text-xs sm:text-sm font-medium text-slate-700 hover:border-blue-500 hover:text-blue-600 hover:bg-blue-50/50 transition-colors"
+            >
+              +91 78359 01533
+            </a>
+
+            <a
+              href="https://github.com/Himynameisfaizan"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub"
+              className="px-3.5 py-2 rounded-lg border border-slate-200 text-xs sm:text-sm font-medium text-slate-700 hover:border-slate-900 hover:text-slate-900 hover:bg-slate-50 transition-colors"
+            >
+              GitHub
+            </a>
+
+            <a
+              href="https://www.linkedin.com/in/faizan-sheikh-18791b285/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn"
+              className="px-3.5 py-2 rounded-lg border border-slate-200 text-xs sm:text-sm font-medium text-slate-700 hover:border-blue-600 hover:text-blue-600 hover:bg-blue-50/50 transition-colors"
+            >
+              LinkedIn
+            </a>
+          </div>
+        </div>
+
+        <div className="mt-8 pt-6 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
+          <p>© {year} Faizan. All rights reserved.</p>
+          <p>Built with React & Tailwind CSS</p>
         </div>
       </div>
-    </>
+    </footer>
   );
 };
 
